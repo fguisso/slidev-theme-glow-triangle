@@ -1,27 +1,10 @@
 <script setup lang="ts">
 const props = defineProps<{
-  id: string          // 'A01' … 'A10'
-  year?: string       // default '2021'
-  noName?: boolean    // hide the vulnerability name
+  id: string                                    // e.g. 'A01', 'LLM01', 'API1'
+  name?: string                                 // vulnerability name (optional)
+  year?: string                                 // e.g. '2021', '2025'
+  color?: 'red' | 'orange' | 'purple' | 'blue' // default 'red'
 }>()
-
-interface OWASPItem {
-  name: string
-  color: 'red' | 'orange' | 'purple' | 'blue'
-}
-
-const OWASP: Record<string, OWASPItem> = {
-  A01: { name: 'Broken Access Control',                  color: 'red'    },
-  A02: { name: 'Cryptographic Failures',                 color: 'orange' },
-  A03: { name: 'Injection',                              color: 'red'    },
-  A04: { name: 'Insecure Design',                        color: 'orange' },
-  A05: { name: 'Security Misconfiguration',              color: 'orange' },
-  A06: { name: 'Vulnerable & Outdated Components',       color: 'orange' },
-  A07: { name: 'Identification & Auth Failures',         color: 'purple' },
-  A08: { name: 'Software & Data Integrity Failures',     color: 'blue'   },
-  A09: { name: 'Security Logging & Monitoring Failures', color: 'blue'   },
-  A10: { name: 'Server-Side Request Forgery',            color: 'red'    },
-}
 
 const colorTokens = {
   red:    { code: '#ff4d6d', name: 'rgba(255,77,109,0.85)',   codeBg: 'rgba(255,77,109,0.18)',  nameBg: 'rgba(255,77,109,0.07)',  border: 'rgba(255,77,109,0.35)'  },
@@ -30,10 +13,9 @@ const colorTokens = {
   blue:   { code: '#818cf8', name: 'rgba(129,140,248,0.85)',  codeBg: 'rgba(110,110,255,0.18)', nameBg: 'rgba(110,110,255,0.07)', border: 'rgba(110,110,255,0.35)' },
 }
 
-const key = props.id.toUpperCase()
-const year = props.year ?? '2021'
-const entry = OWASP[key]
-const tok = colorTokens[entry?.color ?? 'blue']
+const tok = colorTokens[props.color ?? 'red']
+const label = props.id.toUpperCase()
+const suffix = props.year ? `:${props.year}` : ''
 </script>
 
 <template>
@@ -55,14 +37,14 @@ const tok = colorTokens[entry?.color ?? 'blue']
       <span
         class="owasp-code-chip__code"
         :style="{ color: tok.code }"
-      >{{ key }}:{{ year }}</span>
+      >{{ label }}{{ suffix }}</span>
     </span>
     <!-- Name -->
     <span
-      v-if="!noName && entry"
+      v-if="name"
       class="owasp-code-chip__name"
       :style="{ background: tok.nameBg, color: tok.name }"
-    >{{ entry.name }}</span>
+    >{{ name }}</span>
   </span>
 </template>
 
