@@ -1,0 +1,28 @@
+{
+  "name": "slidev-theme-glow-triangle",
+  "version": "0.1.0",
+  "description": "Dark tech Slidev theme with animated glowing triangles, based on guisso.dev style guide",
+  "keywords": [
+    "slidev-theme"
+  ],
+  "engines": {
+    "slidev": ">=51.0.0"
+  },
+  "slidev": {
+    "colorSchema": "dark",
+    "defaults": {
+      "highlighter": "shiki",
+      "transition": "fade",
+      "colorSchema": "dark"
+    }
+  },
+  "scripts": {
+    "dev": "slidev slides.md --open",
+    "build": "slidev build slides.md",
+    "export": "slidev export slides.md"
+  },
+  "devDependencies": {
+    "@slidev/cli": "latest",
+    "@slidev/types": "latest"
+  }
+}
