@@ -175,7 +175,9 @@ const statusColors: Record<string, { bg: string; color: string; border: string }
   width: 2rem;
   border-radius: 1px;
   opacity: 0.4;
-  margin: 0.1rem 0;
+  /* push divider + footer to the bottom so cards of different text lengths
+     keep their tags/url aligned on a common baseline in a grid row */
+  margin: auto 0 0.1rem;
 }
 
 .fcp-footer {

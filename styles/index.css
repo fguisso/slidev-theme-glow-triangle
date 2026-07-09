@@ -219,10 +219,29 @@
   background-clip: text;
 }
 
+/* The slanted display font (Oferta do Dia) leans right, so the trailing glyph's
+   ink overflows the background-clip:text paint box and gets clipped. A bit of
+   right padding extends the paint box so the last letter renders in full.
+   Scoped to the special font so upright inline gradient words are untouched. */
+.display-special.gradient-text {
+  padding-right: 0.16em;
+}
+
 .text-muted    { color: var(--muted); }
 .text-accent   { color: var(--accent); }
 .text-purple   { color: var(--secondary); }
 .text-blue     { color: var(--highlight); }
+
+/* Neon glow — for a single hot word in a heading. The double text-shadow
+   fakes a tube-light halo without needing an SVG filter. */
+.neon-accent {
+  color: var(--accent);
+  text-shadow: 0 0 10px rgba(0, 255, 127, 0.55), 0 0 26px rgba(0, 255, 127, 0.3);
+}
+.neon-purple {
+  color: var(--secondary);
+  text-shadow: 0 0 10px rgba(154, 26, 255, 0.55), 0 0 26px rgba(154, 26, 255, 0.32);
+}
 
 .display-special {
   font-family: var(--font-special);
